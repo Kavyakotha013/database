@@ -1,3 +1,7 @@
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
 Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 
 mysql> create database university
@@ -268,3 +272,99 @@ mysql> desc students_data
 | course_id     | int         | NO   |     | NULL    |       |
 +---------------+-------------+------+-----+---------+-------+
 5 rows in set (0.00 sec)
+
+mysql> alter table students_data
+    -> set primary key(course_id);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'set primary key(course_id)' at line 2
+mysql> alter table students_data
+    -> add primary key(course_id);
+Query OK, 0 rows affected (0.65 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc students_data;
++---------------+-------------+------+-----+---------+-------+
+| Field         | Type        | Null | Key | Default | Extra |
++---------------+-------------+------+-----+---------+-------+
+| sid           | int         | YES  |     | NULL    |       |
+| sname         | varchar(40) | YES  | UNI | NULL    |       |
+| score         | int         | YES  |     | 100     |       |
+| student_email | varchar(40) | YES  | UNI | NULL    |       |
+| course_id     | int         | NO   | PRI | NULL    |       |
++---------------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> alter table students_data
+    -> add forgien key(sid)
+    -> refernce key(course_id);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'key(sid)
+refernce key(course_id)' at line 2
+mysql> alter table students_data
+    -> add forgien key(sid)
+    -> refernce students_data(course_id);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'key(sid)
+refernce students_data(course_id)' at line 2
+mysql> alter table students_data
+    -> add forgien key(sid)
+    -> refernce students_data(course_id);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'key(sid)
+refernce students_data(course_id)' at line 2
+mysql> alter table students_data
+    -> add foreign key(sid)
+    -> refernce students_data(course_id);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'refernce students_data(course_id)' at line 3
+mysql> alter table students_data
+    -> add forgien key(sid)
+    ->
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'key(sid)' at line 2
+mysql> alter table students_data
+    -> add foreign key(sid)
+    -> references students_data(course_id);
+Query OK, 0 rows affected (0.93 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc students_data;
++---------------+-------------+------+-----+---------+-------+
+| Field         | Type        | Null | Key | Default | Extra |
++---------------+-------------+------+-----+---------+-------+
+| sid           | int         | YES  | MUL | NULL    |       |
+| sname         | varchar(40) | YES  | UNI | NULL    |       |
+| score         | int         | YES  |     | 100     |       |
+| student_email | varchar(40) | YES  | UNI | NULL    |       |
+| course_id     | int         | NO   | PRI | NULL    |       |
++---------------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> insert into students
+    -> values(101,mani,189,mani@134,78),
+    -> (102,nani,792,vani@68,12);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '@134,78),
+(102,nani,792,vani@68,12)' at line 2
+mysql> insert into students
+    -> values(101,"mani",189,"mani@134",78),
+    -> (102,"nani",792,"nani@898",12);
+ERROR 1146 (42S02): Table 'university.students' doesn't exist
+mysql> insert into students_data
+    -> values(101,"mani",189,"mani@134",78),
+    -> (102,"nani",792,"nani@898",12);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`university`.`students_data`, CONSTRAINT `students_data_ibfk_1` FOREIGN KEY (`sid`) REFERENCES `students_data` (`course_id`))
+mysql> (102,"nani",792,"nani@898");
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '102,"nani",792,"nani@898")' at line 1
+mysql> insert into students_data
+    -> values(101,"mani",189,"mani@134",78),
+    -> (102,nani,792,vani@68,12);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '@68,12)' at line 3
+mysql> insert into students
+    -> values(101,"mani",189,"mani@134",78),
+    -> (102,"nani",792,"nani@898",12);
+ERROR 1146 (42S02): Table 'university.students' doesn't exist
+mysql> insert into students_data
+    -> (102,"nani",792,"nani@898",12);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '102,"nani",792,"nani@898",12)' at line 2
+mysql> insert into students_data
+    -> values(101,"mani",189,"mani@134",78),
+    -> (102,"nani",792,"nani@898",12);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`university`.`students_data`, CONSTRAINT `students_data_ibfk_1` FOREIGN KEY (`sid`) REFERENCES `students_data` (`course_id`))
+mysql> insert into students_data
+    -> values(101,"mani",189,"mani@134",78);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`university`.`students_data`, CONSTRAINT `students_data_ibfk_1` FOREIGN KEY (`sid`) REFERENCES `students_data` (`course_id`))
