@@ -1,0 +1,359 @@
+Enter password: ****************
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 9
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| ecom               |
+| information_schema |
+| mysql              |
+| performance_schema |
+| university         |
++--------------------+
+5 rows in set (0.01 sec)
+
+mysql> use ecom
+Database changed
+mysql> show tables;
++----------------+
+| Tables_in_ecom |
++----------------+
+| customer       |
++----------------+
+1 row in set (0.02 sec)
+
+mysql> desc customer;
++--------+------+------+-----+---------+-------+
+| Field  | Type | Null | Key | Default | Extra |
++--------+------+------+-----+---------+-------+
+| cid    | int  | NO   | PRI | NULL    |       |
+| mobile | int  | YES  |     | NULL    |       |
++--------+------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+mysql> create product(
+    -> cid int primary key,
+    -> product varchar(50),
+    -> djkcio
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'product(
+cid int primary key,
+product varchar(50),
+djkcio' at line 1
+mysql> create product(
+    -> cid int foreign key,
+    -> refernce key customer(cid),
+    -> product_name varchar(50);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'product(
+cid int foreign key,
+refernce key customer(cid),
+product_name varchar(5' at line 1
+mysql> create product(
+    -> cid int foreign key
+    -> refernce key customer(cid),
+    -> product_name varchar(50));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'product(
+cid int foreign key
+refernce key customer(cid),
+product_name varchar(50' at line 1
+mysql> create product(
+    -> product_name varchar(50),
+    -> cid int foreign key
+    -> refernce key customer(cid),
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'product(
+product_name varchar(50),
+cid int foreign key
+refernce key customer(cid' at line 1
+mysql> create product(
+    -> product_name varchar(50),
+    -> cid int foreign key
+    -> refernce key customer(cid)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'product(
+product_name varchar(50),
+cid int foreign key
+refernce key customer(cid' at line 1
+mysql> create product(
+    -> product_name varchar(50),
+    -> cid int,
+    -> foreign key(cid)
+    -> reference customer(cid)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'product(
+product_name varchar(50),
+cid int,
+foreign key(cid)
+reference customer(' at line 1
+mysql> create product(
+    -> product_name varchar(50),
+    -> cid int,
+    -> foreign key(cid)
+    -> references customer(cid)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'product(
+product_name varchar(50),
+cid int,
+foreign key(cid)
+references customer' at line 1
+mysql> create table product(
+    -> product_name varchar(50),
+    -> cid int,
+    -> foreign key(cid)
+    -> references customer(cid)
+    -> );
+Query OK, 0 rows affected (0.26 sec)
+
+mysql> select * from product;
+Empty set (0.00 sec)
+
+mysql> desc product;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| product_name | varchar(50) | YES  |     | NULL    |       |
+| cid          | int         | YES  | MUL | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+mysql> drop table product;
+Query OK, 0 rows affected (0.13 sec)
+
+mysql> craete table product;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'craete table product' at line 1
+mysql> use ecom;
+Database changed
+mysql> craete table product;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'craete table product' at line 1
+mysql> create table product;
+ERROR 4028 (HY000): A table must have at least one visible column.
+mysql> create table product(pname varchar(50));
+Query OK, 0 rows affected (0.19 sec)
+
+mysql> alter table product
+    -> add int cid,
+    -> foreign key(cid),
+    -> dv;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'int cid,
+foreign key(cid),
+dv' at line 2
+mysql> alter table product
+    -> add int cid,
+    -> foreign key(cid)
+    -> references customer(cid);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'int cid,
+foreign key(cid)
+references customer(cid)' at line 2
+mysql> alter table product
+    -> add cid int,
+    -> foreign key(cid)
+    -> references customer(cid);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'foreign key(cid)
+references customer(cid)' at line 3
+mysql> alter table product
+    -> add int cid,
+    -> add foreign key(cid)
+    -> references customer(cid);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'int cid,
+add foreign key(cid)
+references customer(cid)' at line 2
+mysql> alter table product
+    -> add cid int,
+    -> add foreign key(cid)
+    -> references customer(cid);
+Query OK, 0 rows affected (0.60 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc product;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| pname | varchar(50) | YES  |     | NULL    |       |
+| cid   | int         | YES  | MUL | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+mysql> insert table customer
+    -> values(1,1010),
+    -> (2,1012);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'table customer
+values(1,1010),
+(2,1012)' at line 1
+mysql> insert table customer
+    -> values
+    -> (1,1010),
+    -> (2,1011);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'table customer
+values
+(1,1010),
+(2,1011)' at line 1
+mysql> desc customer;
++--------+------+------+-----+---------+-------+
+| Field  | Type | Null | Key | Default | Extra |
++--------+------+------+-----+---------+-------+
+| cid    | int  | NO   | PRI | NULL    |       |
+| mobile | int  | YES  |     | NULL    |       |
++--------+------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+mysql> insert table customer
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'table customer' at line 1
+mysql> insert into customer
+    -> values
+    -> (1,1010),
+    -> (2,1011);
+Query OK, 2 rows affected (0.04 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> insert into product
+    -> values
+    -> ("Laptop",1),
+    -> ("mobile",2),
+    -> ("tab",1),
+    -> ("TV",1),
+    -> ("dress",2);
+Query OK, 5 rows affected (0.22 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select * from customer;
++-----+--------+
+| cid | mobile |
++-----+--------+
+|   1 |   1010 |
+|   2 |   1011 |
++-----+--------+
+2 rows in set (0.00 sec)
+
+mysql> select * from product;
++--------+------+
+| pname  | cid  |
++--------+------+
+| Laptop |    1 |
+| mobile |    2 |
+| tab    |    1 |
+| TV     |    1 |
+| dress  |    2 |
++--------+------+
+5 rows in set (0.00 sec)
+
+mysql> use table product
+ERROR 1049 (42000): Unknown database 'table'
+mysql> use product
+ERROR 1049 (42000): Unknown database 'product'
+mysql> alter table product
+    -> drop foreign key(cid);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(cid)' at line 2
+mysql> alter table product
+    -> drop foreign key cid;
+ERROR 1091 (42000): Can't DROP 'cid'; check that column/key exists
+mysql> show create table product;
++---------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table   | Create Table                                                                                                                                                                                                                                                   |
++---------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| product | CREATE TABLE `product` (
+  `pname` varchar(50) DEFAULT NULL,
+  `cid` int DEFAULT NULL,
+  KEY `cid` (`cid`),
+  CONSTRAINT `product_ibfk_1` FOREIGN KEY (`cid`) REFERENCES `customer` (`cid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++---------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> alter table product
+    -> drop foreign key product_ibfk_1;
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from product;
++--------+------+
+| pname  | cid  |
++--------+------+
+| Laptop |    1 |
+| mobile |    2 |
+| tab    |    1 |
+| TV     |    1 |
+| dress  |    2 |
++--------+------+
+5 rows in set (0.00 sec)
+
+mysql> desc product;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| pname | varchar(50) | YES  |     | NULL    |       |
+| cid   | int         | YES  | MUL | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+mysql> show create table product;
++---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table   | Create Table                                                                                                                                                                  |
++---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| product | CREATE TABLE `product` (
+  `pname` varchar(50) DEFAULT NULL,
+  `cid` int DEFAULT NULL,
+  KEY `cid` (`cid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> alter table product
+    -> add foreign key(cid)
+    -> references customer(cid);
+Query OK, 5 rows affected (0.84 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> show index from product;
++---------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| Table   | Non_unique | Key_name | Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
++---------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| product |          1 | cid      |            1 | cid         | A         |           2 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
++---------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+1 row in set (0.02 sec)
+
+mysql> create table company(
+    -> comid int primary key,
+    -> cname varchar(50) unique);
+Query OK, 0 rows affected (0.49 sec)
+
+mysql> alter table company
+    -> add com_phone int,
+    -> add unique com_phone;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 3
+mysql> alter table company
+    -> add com_phone int,
+    -> add unique (com_phone);
+Query OK, 0 rows affected (0.80 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> insert into company
+    -> values
+    -> (1,"amazon",9838499),
+    -> (2,"apple",9838419);
+Query OK, 2 rows affected (0.05 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> show * from company;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '* from company' at line 1
+mysql> select * from company;
++-------+--------+-----------+
+| comid | cname  | com_phone |
++-------+--------+-----------+
+|     1 | amazon |   9838499 |
+|     2 | apple  |   9838419 |
++-------+--------+-----------+
+2 rows in set (0.00 sec)
+
+mysql>
