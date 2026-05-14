@@ -1,0 +1,270 @@
+Enter password: ****************
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use university;
+Database changed
+mysql> select cname,count(*)
+    -> from course
+    -> group by cname;
++--------+----------+
+| cname  | count(*) |
++--------+----------+
+| java   |        1 |
+| RAG    |        1 |
+| python |        1 |
++--------+----------+
+3 rows in set (0.26 sec)
+
+mysql> select cid,count(*)
+    -> from enroll
+    -> group by cid
+    -> ;
++------+----------+
+| cid  | count(*) |
++------+----------+
+| 1001 |        3 |
+| 1002 |        3 |
++------+----------+
+2 rows in set (0.02 sec)
+
+mysql> select sid,count(*)
+    -> from studentsu
+    -> group by sid;
+ERROR 1146 (42S02): Table 'university.studentsu' doesn't exist
+mysql> select sgpa,count(*)
+    -> from students
+    -> group by sgpa;
++------+----------+
+| sgpa | count(*) |
++------+----------+
+|    4 |        1 |
+| NULL |        3 |
+|    6 |        1 |
++------+----------+
+3 rows in set (0.02 sec)
+
+mysql> select count(*),cname
+    -> from students
+    -> join enroll e on (e.sid=students.sid)
+    -> join course c on (e.cid=c.cid)
+    -> where cname in ("java","RAG")
+    -> group by cname;
++----------+-------+
+| count(*) | cname |
++----------+-------+
+|        3 | RAG   |
+|        3 | java  |
++----------+-------+
+2 rows in set (0.01 sec)
+
+mysql> select avg(sgpa)
+    -> from students
+    -> join enroll e on (e.sid=students.sid)
+    -> join course on (e.cid=c.cid)
+    -> where cname in("java","RAG")
+    -> group by cname;
+ERROR 1054 (42S22): Unknown column 'c.cid' in 'on clause'
+mysql> select avg(sgpa)
+    -> from students
+    -> join enroll e on (e.sid=students.sid)
+    -> join course c on (e.cid=c.cid)
+    -> where cname in("java","RAG")
+    -> group by cname;
++-----------+
+| avg(sgpa) |
++-----------+
+|    6.0000 |
+|    6.0000 |
++-----------+
+2 rows in set (0.01 sec)
+
+mysql> select * from students;
++-----+--------+------+------+
+| sid | sname  | sgpa | cid  |
++-----+--------+------+------+
+|   1 | Alice  |    4 | NULL |
+|   2 | ram    | NULL | 1002 |
+|   3 | ravi   | NULL | NULL |
+|   5 | john   |    6 | NULL |
+|   8 | kalyan | NULL | NULL |
++-----+--------+------+------+
+5 rows in set (0.00 sec)
+
+mysql> alter table students
+    -> drop column cid;
+Query OK, 0 rows affected (0.19 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from students;
++-----+--------+------+
+| sid | sname  | sgpa |
++-----+--------+------+
+|   1 | Alice  |    4 |
+|   2 | ram    | NULL |
+|   3 | ravi   | NULL |
+|   5 | john   |    6 |
+|   8 | kalyan | NULL |
++-----+--------+------+
+5 rows in set (0.00 sec)
+
+mysql> select avg(sgpa)
+    -> from students
+    -> join enroll e on (e.sid=students.sid)
+    -> join course c on (e.cid=c.cid)
+    -> where cname in("java","RAG")
+    -> group by cname;
++-----------+
+| avg(sgpa) |
++-----------+
+|    6.0000 |
+|    6.0000 |
++-----------+
+2 rows in set (0.00 sec)
+
+mysql> select avg(sgpa)
+    -> from students
+    -> join enroll e on (e.sid=students.sid)
+    -> join course c on (e.cid=c.cid)
+    -> where cname in("java","RAG")
+    -> group by cname
+    -> having avg(sgpa)<=6;
++-----------+
+| avg(sgpa) |
++-----------+
+|    6.0000 |
+|    6.0000 |
++-----------+
+2 rows in set (0.00 sec)
+
+mysql> group by cname;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'group by cname' at line 1
+mysql> select avg(sgpa)
+    -> from students
+    -> join enroll e on (e.sid=students.sid)
+    -> join course c on (e.cid=c.cid)
+    -> where cname in("java","RAG")
+    -> group by cname;
++-----------+
+| avg(sgpa) |
++-----------+
+|    6.0000 |
+|    6.0000 |
++-----------+
+2 rows in set (0.00 sec)
+
+mysql> select avg(sgpa)
+    -> from students
+    -> join enroll e on (e.sid=students.sid)
+    -> join course c on (e.cid=c.cid)
+    -> where cname in("java","RAG")
+    -> group by cname
+    -> having avg(sgpa)<=2;
+Empty set (0.00 sec)
+
+mysql> update table students
+    -> set 12 where sid=john;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'table students
+set 12 where sid=john' at line 1
+mysql> update students
+    -> set sgpa=12
+    -> where sname="john";
+Query OK, 1 row affected (0.04 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select avg(sgpa)
+    -> from students
+    -> join enroll e on (e.sid=students.sid)
+    -> join course c on (e.cid=c.cid)
+    -> where cname in("java","RAG")
+    -> group by cname
+    -> having avg(sgpa)<=2;
+Empty set (0.00 sec)
+
+mysql> select avg(sgpa)
+    -> from students
+    -> join enroll e on (e.sid=students.sid)
+    -> join course c on (e.cid=c.cid)
+    -> where cname in("java","RAG")
+    -> group by cname
+    -> having avg(sgpa)<=10;
+Empty set (0.00 sec)
+
+mysql> select avg(sgpa)
+    -> from students
+    -> join enroll e on (e.sid=students.sid)
+    -> join course c on (e.cid=c.cid)
+    -> where cname in("java","RAG")
+    -> group by cname
+    -> having avg(sgpa)<=12;
++-----------+
+| avg(sgpa) |
++-----------+
+|   12.0000 |
+|   12.0000 |
++-----------+
+2 rows in set (0.00 sec)
+
+mysql> create database college;
+Query OK, 1 row affected (0.09 sec)
+
+mysql> create table students(\
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> create table students(
+    -> sid int primary key,
+    -> sname varchar(20),
+    -> dept varchar(20));
+ERROR 1050 (42S01): Table 'students' already exists
+mysql> use college;
+Database changed
+mysql> create table students(
+    -> sid int primary key,
+    -> sname varchar(20),
+    -> dept varchar(20));
+Query OK, 0 rows affected (0.35 sec)
+
+mysql> create table course(
+    -> cid int primary key,
+    -> cname varchar(30),
+    -> fee int);
+Query OK, 0 rows affected (0.37 sec)
+
+mysql> create table enroll(
+    -> sid int,
+    -> cid int,
+    -> eid int primary key,
+    -> marks int
+    -> foreign key(sid) references students(sid)
+    -> foreign key(cid) references course(cid)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'foreign key(sid) references students(sid)
+foreign key(cid) references course(cid' at line 6
+mysql> create table enroll(
+    -> sid int,
+    -> cid int,
+    -> eid int primary key,
+    -> marks int
+    -> foreign key(sid) references students(sid),
+    -> foreign key(cid) references course(cid)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'foreign key(sid) references students(sid),
+foreign key(cid) references course(ci' at line 6
+mysql> create table enroll(
+    -> sid int,
+    -> cid int,
+    -> eid int primary key,
+    -> marks int,
+    -> foreign key(sid) references students(sid),
+    -> foreign key(cid) references course(cid)
+    -> );
+Query OK, 0 rows affected (0.50 sec)
